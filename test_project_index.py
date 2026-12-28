@@ -158,3 +158,18 @@ class IndexTests(unittest.TestCase):
             "historical candidate",
         )
         self.assertEqual(self.read("map")["coverage"]["include_search_path_unknown"], 1)
+
+    def test_do_not_report_folders_or_dynamic_prefixes_as_missing_assets(self):
+        self.write("Game.uproject", "{}")
+        self.write(
+            "create.py",
+            """root='/Game/Materials'
+asset='/Game/Props/Box_'+name
+ref='/Game/Props/Missing.Missing'""",
+        )
+        self.scan()
+        issues = self.read("checks")["items"]
+        self.assertEqual(
+            [x["expected"] for x in issues], ["Content/Props/Missing.uasset"]
+        )
+        self.assertEqual(self.read("code", query="dynamic prefix")["total"], 1)

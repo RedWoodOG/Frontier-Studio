@@ -129,7 +129,8 @@ def facts(text, suffix):
         if suffix in {".meta", ".unity", ".prefab", ".asset", ".mat", ".controller"}:
             for guid in GUID.findall(line):
                 yield "guid", guid.lower(), number
-        for item in LITERAL.findall(line):
+        for match in LITERAL.finditer(line):
+            item = match.group(1)
             if (
                 "@" in item
                 or "=" in item
@@ -137,7 +138,10 @@ def facts(text, suffix):
             ):
                 continue
             if item.startswith(("res://", "/Game/", "Assets/")) or asset_type(item):
-                yield "literal", item, number
+                if line[match.end() :].lstrip().startswith(("+", ".format(", "..")):
+                    yield "dynamic prefix", item, number
+                else:
+                    yield "literal", item, number
 
 
 SYSTEMS = {
@@ -357,6 +361,9 @@ def build(d):
     for i, n, kind, value, line in refs:
         target = None
         value = value.replace("\\", "/")
+        if kind == "dynamic prefix":
+            add("code", i, n, kind, line=line, reference=value, role=files[i, n])
+            continue
         if kind == "guid":
             matches = guids[i, value]
             if len(matches) == 1:
@@ -374,7 +381,7 @@ def build(d):
                 )
         elif value.startswith("res://"):
             base = scope(i, n, "Godot")
-            if base is not None:
+            if base is not None and posixpath.splitext(value)[1]:
                 target = posixpath.join(base, value[6:])
         elif value.startswith("/Game/"):
             base = scope(i, n, "Unreal")
@@ -383,6 +390,21 @@ def build(d):
                 target = (
                     stem + ".umap" if (i, stem + ".umap") in files else stem + ".uasset"
                 )
+                if (
+                    (i, target) not in files
+                    and "." not in posixpath.basename(value)
+                    and not lookup[i, target.casefold()]
+                ):
+                    add(
+                        "code",
+                        i,
+                        n,
+                        "Unreal folder or package",
+                        line=line,
+                        reference=value,
+                        role=files[i, n],
+                    )
+                    continue
         elif value.startswith("Assets/") and "Assets/" in n:
             target = n.split("Assets/")[0] + value
         elif not value.startswith("/") and ":" not in value:
