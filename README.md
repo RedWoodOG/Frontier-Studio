@@ -1,10 +1,20 @@
+<p align="center"><img src="mark.svg" width="96" height="96" alt="Frontier Studio logo"></p>
+
 # Frontier Studio
 
-A local game production workbench for Windows. Keep the project brief, proposed changes, owner decisions, test evidence and handoffs together across development sessions. Use the desktop interface, command line or a compatible MCP client.
+Frontier Studio is a local workbench for making and testing games with an AI assistant. It keeps your design decisions, project files, test results and next steps connected across sessions. You choose the game engine, the assistant and which changes to approve.
 
-## Quick start
+Suppose a player gets stuck at a gate after loading a save. Studio can identify the game folder and bring up earlier findings. An assistant with access to your game and its tools can run the route, record what happened and leave the exact steps for a retest. The next session can start from that evidence.
 
-Use Python 3.13 in a writable checkout on Windows. From PowerShell in the repository root, run
+Studio stores its records in a local SQLite database. Your assistant may send project content to its provider. Connect only trusted clients and exclude private files. You can use the interface and command line without an AI subscription.
+
+[Install Studio](#install-studio) · [Test an existing game](#test-an-existing-game) · [Copy the testing prompt](#copy-the-testing-prompt) · [Workflow guide](WORKFLOWS.md)
+
+## Install Studio
+
+### Windows
+
+Download the [source ZIP](https://github.com/RedWoodOG/Frontier-Studio/archive/refs/heads/main.zip) and extract it to a writable folder outside your game. With Python 3.13 installed, open PowerShell in the folder containing `start_studio.py` and run
 
 ```powershell
 python -m venv .venv
@@ -12,9 +22,103 @@ python -m venv .venv
 .\.venv\Scripts\python.exe start_studio.py
 ```
 
-This initializes a local SQLite ledger and opens the desktop interface. Begin with an empty folder or a disposable copy of your game. Keep the ledger and project files private. Back them up separately from this code. Review any proposed file operation before approving it.
+Leave Studio running and open a second PowerShell window in the same folder for the commands below. Back up `workbench.sqlite3` separately from your game.
 
-Run `python workbench.py --help` in the same environment for command-line options. The [workflow guide](WORKFLOWS.md) covers project setup and MCP. The optional Rust analyzer lives in [architecture-core](architecture-core).
+### Linux
+
+Download the matching package from the [Linux preview release](https://github.com/RedWoodOG/Frontier-Studio/releases/tag/v0.4.1). Run **one** installation command in the download folder.
+
+```sh
+# Debian 13, amd64
+sudo apt install ./frontier-studio_0.4.1-1_amd64.deb
+```
+
+```sh
+# Arch Linux, x86_64
+sudo pacman -U ./frontier-studio-0.4.1-1-x86_64.pkg.tar.zst
+```
+
+Launch `frontier-studio` as your regular user. The ledger normally lives in `~/.local/share/frontier-studio`. See the [Linux guide](https://github.com/RedWoodOG/Frontier-Studio/blob/v0.4.1/packaging/linux/README.md) for checks, storage options and preview limitations.
+
+## Test an existing game
+
+### 1. Register a test copy
+
+Make a disposable copy of your game. A copied game may still use your normal saves or sync them to the cloud. Use an isolated test profile and disable sync for that profile before launching. If you cannot isolate saves, limit testing to static checks.
+
+Replace the sample folder below with the **absolute path to your test copy**. Use a unique project ID in place of `harbor-qa` and keep it consistent. These commands inventory the folder, save the results in Studio and print findings. They do not play the game.
+
+**Windows PowerShell**
+
+```powershell
+$studio = ".\.venv\Scripts\python.exe"
+& $studio workbench.py inspect-existing harbor-qa "C:\Games\Harbor QA"
+& $studio workbench.py read harbor-qa findings
+```
+
+**Linux terminal**
+
+```sh
+frontier-studio --cli inspect-existing harbor-qa "$HOME/Games/Harbor QA"
+frontier-studio --cli read harbor-qa findings
+```
+
+### 2. Connect one assistant
+
+Use an assistant that supports local Model Context Protocol (MCP) tools. To run gameplay tests it also needs permission to launch the test build and use your engine's test runner or input controls. Studio provides project records and evidence tools. It cannot supply missing engine access or play every game automatically.
+
+In your client's MCP settings, add a **stdio** server named `frontier-studio`. On Windows replace `C:/Tools/Frontier-Studio` everywhere with the folder you extracted. Enter each argument separately.
+
+| Platform | Command | Arguments in order |
+| --- | --- | --- |
+| Windows | `C:/Tools/Frontier-Studio/.venv/Scripts/python.exe` | `-X` `utf8` `C:/Tools/Frontier-Studio/workbench.py` `--db` `C:/Tools/Frontier-Studio/workbench.sqlite3` `serve` |
+| Linux | `/usr/bin/frontier-studio` | `--cli` `serve` |
+
+Restart or reconnect the client. Ask it to call `project_read` with project `harbor-qa` and view `status`. Confirm the project before launching anything. If the tool is missing, check the server command. If the project is missing, check that Studio and the client use the same ledger and OS account.
+
+### Copy the testing prompt
+
+Paste this into your connected assistant. Replace the project ID, test folder and player goal. For a first pass, choose one short route with an observable result.
+
+```text
+Use Frontier Studio to test my game. This is a test-only session.
+
+Project ID: harbor-qa
+Test folder: C:/Games/Harbor QA
+Player goal: Restore power, pass through the gate, save, quit, reload
+and confirm the gate stays open and the player can still get through.
+
+1. Read the Studio project status, findings and prior evidence with
+   project_read. Confirm the project root matches my test folder.
+   Read the game's instructions. Stop if the project or folder is wrong.
+2. Identify the build, launch command, test runner and save location.
+   Use only the disposable copy and an isolated, unsynced test profile.
+   If isolation is uncertain, do static checks only and explain why.
+   Do not edit source or assets, install tools, publish anything, change
+   my real saves or approve changes. You may write test output, disposable
+   saves and Studio evidence and handoff records.
+3. Run relevant existing tests. Then launch the game if possible.
+   Attempt the goal with normal player controls. Check what happens
+   before power is restored, after it is restored and after a full restart.
+   Try approaching the gate from both sides. Repeat any failure from
+   a known starting state. Do not use teleportation to prove movement.
+4. Separate static checks, automated tests and observed gameplay.
+   If you cannot control or see the game, say exactly what is untested.
+   A successful build or a screenshot alone cannot prove the route works.
+5. Keep logs or captures in a dedicated test output folder. Use
+   record_evidence for real artifacts with the build, scene, mode and
+   what to inspect. If a relevant Studio finding exists, use its ID and
+   the returned evidence ID in session_handoff with the next retest step.
+   Otherwise put the next step in your report. Never invent IDs.
+6. Report each check as passed, failed, blocked or not run. For each
+   failure give severity, steps to reproduce, expected and actual behavior,
+   frequency and evidence path. End with the highest-priority next action.
+   Wait for my approval before fixing anything.
+```
+
+For another game, change the goal and the checks in step 3 together. For example, test whether a player can finish the tutorial using only a controller, then reconnect it midway and verify that the same player regains control.
+
+To review saved evidence, run `.\.venv\Scripts\python.exe workbench.py read harbor-qa evidence` on Windows or `frontier-studio --cli read harbor-qa evidence` on Linux. Keep the original captures with your test records.
 
 ## Scope
 
@@ -23,7 +127,7 @@ The main branch contains the Studio 21 baseline. [Automatic continuity](https://
 This source snapshot excludes private game projects, local launchers, production records and AI account settings. Some screens and analysis rules assume example project layouts. Two tests require private installation fixtures and are skipped. Run tests in a separate clean checkout with `python start_studio.py --init-only` followed by `python -m unittest discover`. External engines and AI clients require separate installation and configuration.
 
 
-## Set up your own game
+## Set up a new game on Windows
 
     python workbench.py onboard my-game C:/Games/MyGame
 
