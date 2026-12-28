@@ -6,9 +6,9 @@ export LANG=C.UTF-8
 if [[ $1 == debian ]]; then
     export DEBIAN_FRONTEND=noninteractive
     apt-get update -qq
-    apt-get install -y --no-install-recommends python3 python3-pil python3-tk xdg-utils ca-certificates cargo rustc build-essential desktop-file-utils
+    apt-get install -y --no-install-recommends python3 python3-pil python3-tk xdg-utils ca-certificates build-essential desktop-file-utils
 else
-    pacman -Syu --noconfirm --needed rust python python-pillow tk xdg-utils desktop-file-utils
+    pacman -Syu --noprogressbar --noconfirm --needed rust python python-pillow tk xdg-utils desktop-file-utils
 fi
 useradd -m builder
 cd /home/builder
@@ -17,7 +17,9 @@ tar -xf /input/studio.tar -C source
 chown -R builder:builder source
 if [[ $1 == debian ]]; then
     cd source
-    runuser -u builder -- cargo build --locked --release --manifest-path architecture-core/Cargo.toml
+    export PATH="$(rustc --print sysroot)/bin:$PATH"
+    export CARGO_HOME=/home/builder/.cargo
+    runuser -u builder -- env PATH="$PATH" cargo build --locked --release --manifest-path architecture-core/Cargo.toml
     runuser -u builder -- bash packaging/linux/stage.sh "$PWD/pkg"
     install -Dm644 packaging/linux/control pkg/DEBIAN/control
     dpkg-deb --root-owner-group --build pkg /output/frontier-studio_0.4.1-1_amd64.deb

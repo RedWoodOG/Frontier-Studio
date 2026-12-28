@@ -6,7 +6,7 @@ arch=('x86_64')
 url="https://github.com/RedWoodOG/Frontier-Studio"
 depends=('python>=3.11' 'python-pillow' 'tk' 'xdg-utils' 'gcc-libs' 'glibc')
 makedepends=('rust')
-options=('!debug')
+options=('!debug' '!lto' '!buildflags')
 source=("studio.tar")
 sha256sums=('SKIP')
 
