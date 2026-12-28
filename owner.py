@@ -517,7 +517,7 @@ class Handler(BaseHTTPRequestHandler):
         if not self.valid():
             return self.send_error(403)
         p = urlsplit(self.path).path
-        if p in ("/", "/owner.js", "/owner.css", "/studio.js", "/studio.css","/frontier.js","/frontier.css","/craft.js","/craft.css","/studio11.css","/studio11.js","/architecture.js","/architecture.css","/guided.js","/guided.css","/mark.svg"):
+        if p in ("/", "/owner.js", "/owner.css", "/studio.js", "/studio.css","/frontier.js","/frontier.css","/craft.js","/craft.css","/studio11.css","/studio11.js","/architecture.js","/architecture.css","/guided.js","/guided.css","/mark.svg","/continuity.css","/continuity.js"):
             f = BASE / ("owner.html" if p == "/" else p[1:])
             return self.send(
                 f.read_bytes(),

@@ -1,5 +1,7 @@
 # Frontier Studio
 
+**Continuity preview.** See [configuration and limitations](Continuity.md). The coordinator and adapters are experimental. Automatic model behavior failed acceptance testing.
+
 A local game production workbench for Windows. Keep the project brief, proposed changes, owner decisions, test evidence and handoffs together across development sessions. Use the desktop interface, command line or a compatible MCP client.
 
 ## Quick start
