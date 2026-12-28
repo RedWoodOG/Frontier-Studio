@@ -84,7 +84,7 @@ class IndexTests(unittest.TestCase):
         self.write("Content/Props/Box.uasset")
         self.write(
             "Source/Main.cpp",
-            '#include "Gone.h"\nvoid Actor::Jump() {\n load(TEXT("/Game/Props/Box.Box"));\n}',
+            '#include "./Gone.h"\nvoid Actor::Jump() {\n load(TEXT("/Game/Props/Box.Box"));\n}',
         )
         self.scan()
         self.assertEqual(self.read("code", query="Actor::Jump")["items"][0]["line"], 2)
@@ -142,3 +142,19 @@ class IndexTests(unittest.TestCase):
         self.scan()
         self.assertEqual(self.read("map")["coverage"]["large_skipped"], 1)
         self.assertEqual(self.read("code", query="secret")["total"], 0)
+
+    def test_project_priority(self):
+        self.write("outputs/River/River.uproject", "{}")
+        self.write("outputs/River/Source/Main.cpp", '#include "CoreMinimal.h"')
+        self.write("work/old/ghost.odin", "stale :: proc() {}")
+        self.write("work/old/Wheel.blend")
+        self.write("vendor/lib/fake.gd", 'load("res://fake.png")')
+        self.scan()
+        self.assertEqual(self.read("checks")["total"], 0)
+        self.assertEqual(self.read("code", query="stale")["total"], 0)
+        self.assertEqual(self.read("code", query="ghost")["total"], 1)
+        self.assertEqual(
+            self.read("assets", query="Wheel")["items"][0]["role"],
+            "historical candidate",
+        )
+        self.assertEqual(self.read("map")["coverage"]["include_search_path_unknown"], 1)

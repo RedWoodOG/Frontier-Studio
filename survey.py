@@ -73,7 +73,7 @@ def classify(name):
         return "reference"
     if "concept" in n:
         return "concept"
-    if p.suffix in project_index.CODE:
+    if p.suffix in project_index.CODE and "tools" not in parts:
         return "source"
     if parts & {"tools", "scripts"} or p.suffix in (".bat", ".ps1", ".sh"):
         return "utility"

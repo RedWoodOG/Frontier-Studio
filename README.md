@@ -108,7 +108,7 @@ CLI examples after registration
 
 On Linux replace `& $studio workbench.py` with `frontier-studio --cli`. Reconnect existing MCP clients after upgrading. Assistants must actually call the tools to receive these results.
 
-The index is a static aid. It stores paths, names and reference strings locally. Register trusted folders only and use `--exclude` for private subfolders. It skips large text files (over 2 MiB) and bounds text analysis to about 192 MiB and 250,000 facts. Check coverage before drawing conclusions. It cannot see inside binary asset packages or reliably resolve dynamic loads. Confirm with the engine and a playable build. Missing name matches are questions for review, never proof of missing features.
+The index is a static aid. Vendor files are path-only. With a nested production candidate, top-level work and pipeline-test copies outside that candidate also stay path-only. Unreal engine and generated includes may require module search paths. See code rows for those leads. It stores paths, names and reference strings locally. Register trusted folders only and use `--exclude` for private subfolders. It skips large text files (over 2 MiB) and bounds text analysis to about 192 MiB and 250,000 facts. Check coverage before drawing conclusions. It cannot see inside binary asset packages or reliably resolve dynamic loads. Confirm with the engine and a playable build. Missing name matches are questions for review, never proof of missing features.
 
 ### Copy the testing prompt
 

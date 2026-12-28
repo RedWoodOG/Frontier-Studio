@@ -228,11 +228,62 @@ def build(d):
                 return None
             parent = posixpath.dirname(parent)
 
+    primary = []
+    for marker, label in d.get("roots", []):
+        if label == "production candidate" and Path(marker).is_relative_to(roots[0]):
+            primary.append(Path(marker).parent.relative_to(roots[0]).as_posix())
+    if not primary:
+        primary = sorted(
+            {
+                posixpath.dirname(n)
+                for i, n, _ in markers
+                if not i
+                and n.lower().startswith("outputs/")
+                and n.lower().endswith(".uproject")
+            }
+        )
+    prefixes = tuple(n + "/" for n in primary if n != ".")
+
+    def priority(item):
+        i, n = item[0]
+        if i:
+            return 2
+        if n.startswith(prefixes):
+            return 0
+        return 1
+
+    headers = defaultdict(list)
+    for i, n in files:
+        if n.lower().endswith((".h", ".hpp", ".inl", ".hh")):
+            headers[i, posixpath.basename(n)].append(n)
     used = 0
     fact_count = 0
-    for (i, n), role in files.items():
+    for (i, n), role in sorted(files.items(), key=priority):
         p = PurePosixPath(n)
         suffix = p.suffix.lower()
+        parts = set(n.lower().split("/")[:-1])
+        historical = bool(
+            not i
+            and prefixes
+            and not n.startswith(prefixes)
+            and n.lower().startswith(("work/", "pipeline-test/"))
+        )
+        vendor = bool(
+            parts
+            & {
+                "thirdparty",
+                "third_party",
+                "vendor",
+                "site-packages",
+                "node_modules",
+                "packages-cache",
+            }
+            or any(x.endswith("-deps") for x in parts)
+        )
+        if historical:
+            role = "historical candidate"
+        elif vendor:
+            role = "dependency"
         if role == "test" and suffix in CODE:
             coverage["test_files"] += 1
         group = asset_type(n)
@@ -242,7 +293,12 @@ def build(d):
         if suffix in CODE:
             add("code", i, n, "file", role=role)
             coverage["code_files"] += 1
-            signal(i, n, p.stem, role)
+            if not (historical or vendor):
+                signal(i, n, p.stem, role)
+        if historical or vendor:
+            if suffix in TEXT:
+                coverage["paths_only"] += 1
+            continue
         if len(lookup[i, n.casefold()]) > 1:
             add("checks", i, n, "case collision")
         if (
@@ -340,7 +396,24 @@ def build(d):
                 target = local
             elif (i, value) in files:
                 target = value
-        row = dict(line=line, reference=value)
+        row = dict(line=line, reference=value, role=files[i, n])
+        if kind == "include" and target and (i, target) not in files:
+            matches = [
+                x
+                for x in headers[i, posixpath.basename(value)]
+                if x == value or x.endswith("/" + value)
+            ]
+            if matches:
+                row["include_candidates"] = matches[:4]
+                target = None
+            elif value.endswith(".generated.h") or (
+                scope(i, n, "Unreal") is not None
+                and not value.startswith(".")
+                and not lookup[i, target.casefold()]
+            ):
+                coverage["include_search_path_unknown"] += 1
+                row["resolution"] = "check engine, generated or module include paths"
+                target = None
         if target and not target.startswith(("/", "../")):
             if (i, target) in files:
                 row["target"] = target
@@ -358,12 +431,16 @@ def build(d):
                 add("checks", i, n, issue, expected=target, candidates=near[:3], **row)
         add("code", i, n, kind, **row)
     entries.sort(
-        key=lambda e: e[0] == "checks"
-        and e[1].get("role") in ("test", "reference", "concept")
+        key=lambda e: (
+            e[0] == "checks"
+            and e[1].get("role") in ("test", "reference", "concept", "utility"),
+            e[0] == "assets" and e[1].get("role") != "editable",
+        )
     )
     report = dict(
         roots=roots,
         system_clues=signals,
+        production_candidates=primary,
         engines=markers[:40],
         marker_count=len(markers),
         folders=[
