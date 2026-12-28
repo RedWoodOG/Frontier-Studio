@@ -24,7 +24,7 @@ with tempfile.TemporaryDirectory() as t:
     os.environ.pop("PYTHONHOME",None)
     os.environ.pop("PYTHONPATH",None)
     sp.run([py,"-B","-c","import tkinter as t; import PIL.Image; print(t.Tcl().eval('info patchlevel')); w=t.Tk();w.withdraw();w.destroy()"],cwd=root,check=True,timeout=30)
-    sp.run(["cmd.exe","/d","/c","call \"Start Frontier Studio.cmd\" --init-only"],cwd=app,stdin=sp.DEVNULL,check=True,timeout=30)
+    sp.run('cmd.exe /d /c call "Start Frontier Studio.cmd" --init-only',cwd=app,stdin=sp.DEVNULL,check=True,timeout=30)
     db=app/"workbench.sqlite3"
     assert db.is_file()
     game=root/"Demo"
