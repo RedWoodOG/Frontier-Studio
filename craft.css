@@ -1,0 +1,22 @@
+dialog.craft{width:min(1120px,95vw);max-height:92vh;padding:30px 38px;background:#1b1c20;border:1px solid #45464d}
+.craftLead{margin:16px 0 18px}.craftLead h2{margin-top:6px;font-size:clamp(23px,3vw,32px)}
+.craftBanner,.craftSearch,.craftTabs{display:flex;gap:16px;justify-content:space-between;align-items:center}
+.craftBanner{background:linear-gradient(105deg,#332c26,#262629);padding:20px 24px;border:1px solid #524537;border-radius:10px;margin-bottom:20px}
+.craftBanner h3,.craftBanner p{margin:0}.craftSearch label{flex:1}
+#lessons,.craftGrid,.proofList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin-top:14px}
+.lesson,.diagnosis,.craftItem{padding:15px;text-align:left;background:#242529;border-radius:8px}
+.lesson{display:flex;align-items:center;gap:14px;border:1px solid #37383e;min-height:90px}
+.lesson small,.lesson b,.diagnosis small{display:block}.diagnosis b{text-transform:capitalize}.lesson b{margin-top:4px}
+.diagram{width:66px;flex:none}
+.example{align-self:start;padding:18px;background:radial-gradient(#404046 1px,transparent 1px) 0 0/13px 13px,#191a1d;border-radius:10px;text-align:center}
+.example figure{margin:0;padding:10px}.example .diagram{width:100%}.example figcaption{font-size:14px;margin:5px 0 12px}
+.craftItem{margin:8px 0;border-left:2px solid #51473c;overflow-wrap:anywhere}.craftItem p{margin:5px 0;white-space:pre-line}
+.craftTabs{justify-content:flex-start;gap:8px;border-bottom:1px solid #35363a;padding:0 0 18px;margin-bottom:20px}
+.craftGrid img{width:100%;height:128px;object-fit:contain;background:#131416}
+.still{position:relative;overflow:hidden}.still img{display:block;width:100%;height:auto;user-select:none}
+#annotate{cursor:crosshair;touch-action:none}#mark{position:absolute;border:2px solid #ffb460;box-shadow:0 0 0 1px #191919,0 0 0 2000px #08080960;pointer-events:none}
+.craft .two>*{min-width:0}.craft .two textarea{min-height:86px}
+.craft #err:not(:empty){position:sticky;bottom:0;background:#402822;padding:12px}
+@media(max-width:950px){#lessons,.craftGrid,.proofList{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){dialog.craft{padding:15px}.craftBanner,.craftSearch{display:block}.craftBanner button{margin-top:15px}#lessons,.craftGrid,.proofList{grid-template-columns:1fr}.example .two{grid-template-columns:1fr 1fr}}
+dialog.craft{max-width:1120px}dialog.craft small{margin-bottom:0}dialog.craft .lesson small{margin-bottom:5px}.craft .craftGrid small{overflow-wrap:anywhere}

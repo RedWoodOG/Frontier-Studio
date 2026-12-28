@@ -1,0 +1,186 @@
+{
+  "sockets": [
+    "Skeletal Mesh Sockets in Unreal Engine",
+    "https://dev.epicgames.com/documentation/unreal-engine/skeletal-mesh-sockets-in-unreal-engine"
+  ],
+  "bevel": [
+    "Bevel Modifier — Blender Manual",
+    "https://docs.blender.org/manual/nb/2.83/modeling/modifiers/generate/bevel.html"
+  ],
+  "interaction": [
+    "Actor Communication in Unreal Engine",
+    "https://dev.epicgames.com/documentation/en-us/unreal-engine/interface-quick-start-guide-in-unreal-engine"
+  ],
+  "save": [
+    "Saving and Loading Your Game in Unreal Engine",
+    "https://dev.epicgames.com/documentation/unreal-engine/saving-and-loading-your-game-in-unreal-engine?lang=en-US"
+  ],
+  "travel": [
+    "Level Streaming in Unreal Engine",
+    "https://dev.epicgames.com/documentation/en-us/unreal-engine/level-streaming-in-unreal-engine"
+  ],
+  "package": [
+    "Packaging Your Project",
+    "https://dev.epicgames.com/documentation/unreal-engine/packaging-your-project?lang=en-US"
+  ],
+  "collision": [
+    "Traces in Unreal Engine - Overview",
+    "https://dev.epicgames.com/documentation/unreal-engine/traces-in-unreal-engine---overview?lang=en-US"
+  ],
+  "model": [
+    "FBX Static Mesh Pipeline in Unreal Engine",
+    "https://dev.epicgames.com/documentation/en-us/unreal-engine/fbx-static-mesh-pipeline-in-unreal-engine"
+  ],
+  "rig": [
+    "Armature Modifier - Blender 4.5 LTS Manual",
+    "https://docs.blender.org/UATEST/manual/en/4.5/modeling/modifiers/deform/armature.html"
+  ],
+  "life": [
+    "Unity - マニュアル: Script execution order",
+    "https://docs.unity3d.com/jp/current/Manual/script-execution-order.html"
+  ],
+  "settings": [
+    "ConfigFile — Godot Engine (3.2) documentation in English",
+    "https://docs.godotengine.org/en/3.2/classes/class_configfile.html"
+  ],
+  "input": [
+    "InputEventAction — Godot Engine (stable) documentation in English",
+    "https://docs.godotengine.org/en/stable/classes/class_inputeventaction.html"
+  ],
+  "access": [
+    "XBOX Accessibility Guideline 101 - Microsoft Game Dev",
+    "https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/101"
+  ],
+  "resource": [
+    "Background loading — Godot Engine (stable) documentation in English",
+    "https://docs.godotengine.org/en/stable/tutorials/io/background_loading.html"
+  ],
+  "locale": [
+    "Internationalizing games — Godot Engine (stable) documentation in English",
+    "https://docs.godotengine.org/en/stable/tutorials/i18n/internationalizing_games.html"
+  ],
+  "game": [
+    "Gameplay Framework Quick Reference in Unreal Engine",
+    "https://dev.epicgames.com/documentation/unreal-engine/gameplay-framework-quick-reference-in-unreal-engine?lang=en-US"
+  ],
+  "motion": [
+    "Moving the player with code — Godot Engine (3.5) documentation in English",
+    "https://docs.godotengine.org/en/3.5/getting_started/first_3d_game/03.player_movement_code.html"
+  ],
+  "ability": [
+    "Understanding the Unreal Engine Gameplay Ability System",
+    "https://dev.epicgames.com/documentation/unreal-engine/understanding-the-unreal-engine-gameplay-ability-system?application_version=5.9"
+  ],
+  "inventory": [
+    "Lyra Inventory and Equipment in Unreal Engine",
+    "https://dev.epicgames.com/documentation/unreal-engine/lyra-inventory-and-equipment-in-unreal-engine?application_version=5.9"
+  ],
+  "nav": [
+    "Using NavigationAgents — Godot Engine (latest) documentation in English",
+    "https://docs.godotengine.org/en/latest/tutorials/navigation/navigation_using_navigationagents.html"
+  ],
+  "ai": [
+    "Behavior Tree in Unreal Engine - Overview",
+    "https://dev.epicgames.com/documentation/en-us/unreal-engine/behavior-tree-in-unreal-engine---overview"
+  ],
+  "spawn": [
+    "Unity - 매뉴얼: Using coding patterns with reusable memory",
+    "https://docs.unity3d.com/kr/current/Manual/performance-reusable-code.html"
+  ],
+  "time": [
+    "Timer — Godot Engine (stable) documentation in English",
+    "https://docs.godotengine.org/en/stable/classes/class_timer.html?highlight=timeout"
+  ],
+  "weather": [
+    "07 Adjust Environment Lighting Features",
+    "https://dev.epicgames.com/documentation/unreal-engine/07-adjust-environment-lighting-features?lang=en-US"
+  ],
+  "story": [
+    "ink/Documentation/WritingWithInk.md at master · inkle/ink · GitHub",
+    "https://github.com/inkle/ink/blob/master/Documentation/WritingWithInk.md"
+  ],
+  "cine": [
+    "Unreal Engine Sequencer Movie Tool Overview",
+    "https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-sequencer-movie-tool-overview"
+  ],
+  "economy": [
+    "Add a virtual purchase to your game • Economy",
+    "https://docs.unity.com/en-us/economy/add-virtual-purchase"
+  ],
+  "rewards": [
+    "Loot Boxes with Cooldown • Services",
+    "https://docs.unity.com/en-us/services/solutions/loot-boxes-with-cooldown"
+  ],
+  "achieve": [
+    "ISteamUserStats Interface (Steamworks Documentation)",
+    "https://partner.steamgames.com/doc/api/ISteamUserStats?l=english"
+  ],
+  "mobile": [
+    "The activity lifecycle  |  App architecture  |  Android Developers",
+    "https://developer.android.com/guide/components/activities/activity-lifecycle?authuser=159"
+  ],
+  "puzzle": [
+    "Match 3",
+    "https://catlikecoding.com/unity/tutorials/prototypes/match-3/"
+  ],
+  "device": [
+    "Multiple resolutions — Godot Engine (stable) documentation in English",
+    "https://docs.godotengine.org/en/stable/tutorials/rendering/multiple_resolutions.html"
+  ],
+  "patch": [
+    "Preparing Assets for Chunking in Unreal Engine",
+    "https://dev.epicgames.com/documentation/en-us/unreal-engine/preparing-assets-for-chunking-in-unreal-engine"
+  ],
+  "validate": [
+    "Data Validation",
+    "https://dev.epicgames.com/documentation/en-us/unreal-engine/data-validation?application_version=4.27"
+  ],
+  "perf": [
+    "Timing Insights in Unreal Engine",
+    "https://dev.epicgames.com/documentation/en-us/unreal-engine/timing-insights-in-unreal-engine"
+  ],
+  "debug": [
+    "Using the Project Launcher in Unreal Engine",
+    "https://dev.epicgames.com/documentation/en-us/unreal-engine/using-the-project-launcher-in-unreal-engine"
+  ],
+  "difficulty": [
+    "XBOX Accessibility Guideline 108 - Microsoft Game Dev",
+    "https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/108"
+  ],
+  "version": [
+    "Saving games — Godot Engine (latest) documentation in English",
+    "https://docs.godotengine.org/en/latest/tutorials/io/saving_games.html"
+  ],
+  "attach": [
+    "Working with Modular Characters in Unreal Engine",
+    "https://dev.epicgames.com/documentation/unreal-engine/working-with-modular-characters-in-unreal-engine?lang=en-US"
+  ],
+  "spring": [
+    "Quick Start Guide to Components and Collision in Unreal Engine CPP",
+    "https://dev.epicgames.com/documentation/unreal-engine/quick-start-guide-to-components-and-collision-in-unreal-engine-cpp?lang=en-US"
+  ],
+  "anim": [
+    "Transition Rules in Unreal Engine",
+    "https://dev.epicgames.com/documentation/unreal-engine/transition-rules-in-unreal-engine"
+  ],
+  "grid": [
+    "GridMap — Godot Engine (latest) documentation in English",
+    "https://docs.godotengine.org/en/latest/classes/class_gridmap.html"
+  ],
+  "sound": [
+    "Sound Attenuation in Unreal Engine",
+    "https://dev.epicgames.com/documentation/unreal-engine/sound-attenuation-in-unreal-engine"
+  ],
+  "shutdown": [
+    "Unity - Scripting API: MonoBehaviour.OnApplicationQuit()",
+    "https://docs.unity3d.com/jp/current/ScriptReference/MonoBehaviour.OnApplicationQuit.html"
+  ],
+  "transform": [
+    "Apply - Blender 5.0 Manual",
+    "https://docs.blender.org/manual/en/5.0/scene_layout/object/editing/apply.html"
+  ],
+  "puzzle2": [
+    "Match 3",
+    "https://catlikecoding.com/unity/tutorials/prototypes/match-3/"
+  ]
+}

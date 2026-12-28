@@ -1,0 +1,52 @@
+html{color-scheme:dark;--amber:#ffb466;--edge:#38393f;--text:#eeeef1;--sub:#b3b4bd}
+body{background:#16171a;color:var(--text);font:15px/1.52 "Segoe UI Variable Text","Segoe UI",sans-serif}
+header{background:#1d1e22;border-bottom:1px solid var(--edge);color:var(--text)}
+header>div{width:min(1480px,94%);gap:14px;min-height:72px}
+header .logo{gap:9px;font-size:22px;font-weight:640;letter-spacing:-.65px;margin-right:12px}
+header nav{margin-right:auto;align-self:stretch}
+header button,header select,button,input,textarea,select,.stage button,.stage select{color:var(--text);background:#2a2b31;border:1px solid #424349;border-radius:7px;font:inherit;font-weight:500;padding:9px 14px}
+header nav button,header nav button.active{background:none;color:var(--sub);border:0;border-radius:0;align-self:stretch;position:relative}
+header nav button[aria-current=page]{color:var(--amber);box-shadow:inset 0 -2px var(--amber)}
+header button:hover,button:hover,.stage button:hover,header nav button:hover{background:#34353a;color:#ffcb90;border-color:#77757a}
+button.primary,.primary:hover,.tabs .active,#create{background:var(--amber);color:#22180e;border-color:transparent;font-weight:630}
+button.primary:hover,#create:hover{background:#ffc78a;color:#211708}
+input,select,textarea{background:#191a1e;max-width:100%}
+input[type=checkbox],progress{accent-color:var(--amber)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+main{max-width:1200px;width:91%;padding:38px 0 64px}
+h1,h2,h3{font-family:"Segoe UI Variable Display","Segoe UI",sans-serif;font-weight:600;color:var(--text);letter-spacing:-.03em}
+h1,.lead h1{font-size:clamp(30px,3.4vw,46px);line-height:1.14;margin:12px 0}
+h2{font-size:23px}p,small,.muted,main code{color:var(--sub);overflow-wrap:anywhere}
+small{font-size:13px}p{margin:8px 0 18px}
+.lead{margin:4px 0 32px}.lead p{font-size:17px}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:var(--amber);font-weight:650}
+.desk{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(300px,1fr);gap:28px;align-items:start}
+.desk>*{min-width:0}
+.paths,aside,.stage,.card,dialog,.game,.action,.choice,.scanSummary,#toast{background:#212226;color:var(--text);border:1px solid var(--edge);box-shadow:none;border-radius:12px}
+.paths,aside{overflow:hidden}.pad{padding:25px}
+.route{width:100%;display:grid;grid-template-columns:minmax(115px,32%) 1fr 22px;align-items:center;gap:16px;text-align:left;padding:19px 23px;border:none;border-bottom:1px solid var(--edge);background:transparent;border-radius:0;min-height:74px}
+.route b{font-size:16px;font-weight:600;letter-spacing:-.015em;overflow-wrap:anywhere}
+.route span{font-weight:400;font-size:14px;color:var(--sub);overflow-wrap:anywhere}
+.route i{font:12px Consolas,monospace;color:#94969f}
+.route:last-child{border:none}.route:hover,.route:focus-visible{background:#2e2e32;box-shadow:inset 3px 0 var(--amber)}
+.route:hover i{color:var(--amber)}
+.ridge{height:172px;background:radial-gradient(circle at 69% 43%,#ffbd77 0 24px,transparent 25px),linear-gradient(155deg,#25262d,#604634);position:relative;overflow:hidden}
+.ridge:before,.ridge:after{content:"";position:absolute;inset:0;background:linear-gradient(155deg,#807470,#39383e 70%);clip-path:polygon(0 57%,12% 42%,19% 50%,37% 19%,47% 40%,52% 36%,69% 65%,81% 48%,89% 53%,100% 36%,100% 100%,0 100%)}
+.ridge:after{background:linear-gradient(160deg,#38383d,#1d1e22 85%);clip-path:polygon(0 70%,12% 76%,23% 61%,34% 70%,45% 52%,60% 79%,71% 68%,76% 72%,100% 45%,100% 100%,0 100%)}
+#art video,#art img{width:100%;max-height:310px;object-fit:contain;background:#131417}
+#art small{padding-left:20px}
+.foot{margin-top:26px;padding-top:21px;border-top:1px solid var(--edge)}.foot small{margin-left:auto}
+dialog{padding:30px;width:min(720px,95vw);max-height:90vh}
+dialog::backdrop{background:#090a0dc9}dialog h2{margin:6px 0 14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+dialog .choice{padding:12px;background:#292a2f}
+#instructions{margin:12px 0;color:var(--sub)}
+#instructions button{margin:4px 8px 4px 0}
+.pill,.pill.ok,.pill.warn,.warn,.ok{background:#393027;color:#ffcc94}
+.pill.block,.block,#err{color:#ffad99}
+pre{background:#191a1e;color:#cfced5;white-space:pre-wrap;overflow-wrap:anywhere}
+.words{white-space:pre-wrap}a,summary{color:#ffbf7f}details{margin:15px 0}
+#toast{color:var(--text);border-color:#626166}
+@media(max-width:1120px){header>div{gap:8px;padding:10px 0}header nav{order:5;width:100%;justify-content:center}header nav button{padding:10px 15px}header .logo{margin-right:auto}.desk{gap:16px}.route{padding:16px;gap:10px}}
+@media(max-width:830px){.desk,.two{grid-template-columns:1fr}.route{grid-template-columns:1fr 24px;gap:4px}.route span{grid-column:1}.route i{grid-column:2;grid-row:1}main{padding-top:20px}header nav button{padding:8px}header{position:static}dialog{padding:18px}.foot small{margin-left:0}header button,header select{font-size:13px;padding:8px}header nav{justify-content:flex-start;gap:1px}}
+
+.stage .muted,.stage small,.stage a{color:#c6c7ce}.stage .play{color:#22180e}.stage .play:hover{color:#16171a;background:#ffce95}header #create{margin-left:0}

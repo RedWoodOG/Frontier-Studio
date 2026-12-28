@@ -1,0 +1,16 @@
+{
+  "bevel": "https://docs.blender.org/manual/en/2.93/modeling/modifiers/generate/bevel.html",
+  "solid": "https://docs.blender.org/manual/en/5.0/modeling/modifiers/generate/solidify.html",
+  "cloth": "https://docs.blender.org/manual/en/latest/physics/cloth/settings/shape.html",
+  "surface": "https://docs.blender.org/manual/en/latest/render/shader_nodes/shader/principled.html",
+  "view": "https://docs.blender.org/manual/en/5.0/editors/3dview/display/shading.html",
+  "rig": "https://docs.blender.org/manual/en/5.0/animation/armatures/bones/properties/deform.html",
+  "test": "https://dev.epicgames.com/documentation/en-us/unreal-engine/screenshot-comparison-tool-in-unreal-engine",
+  "sound": "https://dev.epicgames.com/documentation/en-us/unreal-engine/sound-attenuation-in-unreal-engine",
+  "fx": "https://dev.epicgames.com/documentation/en-us/unreal-engine/overview-of-niagara-effects-for-unreal-engine",
+  "game": "https://dev.epicgames.com/documentation/en-us/unreal-engine/saving-and-loading-your-game-in-unreal-engine",
+  "perf": "https://dev.epicgames.com/documentation/en-us/unreal-engine/stat-commands-in-unreal-engine",
+  "ui": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html",
+  "lighting": "https://dev.epicgames.com/documentation/en-us/unreal-engine/auto-exposure-in-unreal-engine",
+  "lod": "https://dev.epicgames.com/documentation/en-us/unreal-engine/creating-and-using-lods-in-unreal-engine"
+}

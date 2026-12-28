@@ -1,0 +1,9 @@
+[package]
+name="studio-architecture"
+version="0.1.0"
+edition="2021"
+[dependencies]
+tree-sitter="0.25"
+tree-sitter-cpp="0.23"
+tree-sitter-javascript="0.23"
+serde_json="1"

@@ -1,0 +1,290 @@
+{
+ "sockets": {
+  "section": "Creating Sockets",
+  "support": "Attach rigid pieces to a named bone",
+  "version": "UE 5.9",
+  "limit": "Technique only. Does not verify this project or its recovery behavior."
+ },
+ "bevel": {
+  "section": "Options",
+  "support": "Adjust bevel width and segments on one edge",
+  "version": "Reference example only. Check installed version.",
+  "limit": "Technique only. Does not verify this project or its recovery behavior."
+ },
+ "interaction": {
+  "section": "Overview",
+  "support": "Route interactions through an interface",
+  "version": "UE 5.9",
+  "limit": "Technique only. Does not verify this project or its recovery behavior."
+ },
+ "save": {
+  "section": "Creating a SaveGame Object",
+  "support": "Separate stored state from active actors",
+  "version": "UE 5.9",
+  "limit": "Technique only. Does not verify this project or its recovery behavior."
+ },
+ "travel": {
+  "section": "Level Streaming",
+  "support": "Plan sublevel visibility separately from crossing input",
+  "version": "UE 5.9",
+  "limit": "Technique only. Does not verify this project or its recovery behavior."
+ },
+ "package": {
+  "section": "What is Packaging?",
+  "support": "Distinguish build, cook, stage and package",
+  "version": "UE 5.9",
+  "limit": "Technique only. Does not verify this project or its recovery behavior."
+ },
+ "collision": {
+  "section": "Trace by Channel or Object Type",
+  "support": "Check what the player can hit",
+  "version": "UE 5.9",
+  "limit": "Technique only. Does not verify this project or its recovery behavior."
+ },
+ "model": {
+  "section": "General Setup",
+  "support": "Check export pivot and orientation",
+  "version": "UE 5.9",
+  "limit": "Technique only. Does not verify this project or its recovery behavior."
+ },
+ "rig": {
+  "section": "Options",
+  "support": "Select deforming armature and vertex groups",
+  "version": "Reference example only. Check installed version.",
+  "limit": "Technique only. Does not verify this project or its recovery behavior."
+ },
+ "life": {
+  "section": "When the Object is destroyed",
+  "support": "Review cleanup timing",
+  "version": "Reference example only. Check installed version.",
+  "limit": "Technique only. Does not verify this project or its recovery behavior."
+ },
+ "settings": {
+  "section": "Description",
+  "support": "Read keys and handle missing configuration",
+  "version": "Reference example only. Check installed version.",
+  "limit": "Technique only. Does not verify this project or its recovery behavior."
+ },
+ "input": {
+  "section": "Description",
+  "support": "Represent an action separately from its binding",
+  "version": "Reference example only. Check installed version.",
+  "limit": "Technique only. Does not verify this project or its recovery behavior."
+ },
+ "access": {
+  "section": "Key areas where accessible text display is important",
+  "support": "Check text in context",
+  "version": "Reference example only. Check installed version.",
+  "limit": "Technique only. Does not verify this project or its recovery behavior."
+ },
+ "resource": {
+  "section": "Using ResourceLoader",
+  "support": "Request resources before blocking access",
+  "version": "Reference example only. Check installed version.",
+  "limit": "Technique only. Does not verify this project or its recovery behavior."
+ },
+ "locale": {
+  "section": "Converting keys to text",
+  "support": "Resolve translated strings at display",
+  "version": "Reference example only. Check installed version.",
+  "limit": "Technique only. Does not verify this project or its recovery behavior."
+ },
+ "game": {
+  "section": "Representing Players, Friends, and Foes",
+  "support": "Distinguish controller and pawn",
+  "version": "UE 5.9",
+  "limit": "Technique only. Does not verify this project or its recovery behavior."
+ },
+ "motion": {
+  "section": "Movement and collision",
+  "support": "Check movement response at obstacles",
+  "version": "Reference example only. Check installed version.",
+  "limit": "Technique only. Does not verify this project or its recovery behavior."
+ },
+ "ability": {
+  "section": "What is a Gameplay Ability?",
+  "support": "Separate activation from effects",
+  "version": "UE 5.9",
+  "limit": "Technique only. Does not verify this project or its recovery behavior."
+ },
+ "inventory": {
+  "section": "Inventory",
+  "support": "Distinguish possession from equipped instances",
+  "version": "UE 5.9",
+  "limit": "Technique only. Does not verify this project or its recovery behavior."
+ },
+ "nav": {
+  "section": "NavigationAgent Pathfinding",
+  "support": "Request a route and follow waypoints",
+  "version": "Reference example only. Check installed version.",
+  "limit": "Technique only. Does not verify this project or its recovery behavior."
+ },
+ "ai": {
+  "section": "Basics of Behavior Trees",
+  "support": "Organize decisions and state",
+  "version": "UE 5.9",
+  "limit": "Technique only. Does not verify this project or its recovery behavior."
+ },
+ "spawn": {
+  "section": "Use reusable object pools",
+  "support": "Reuse inactive instances",
+  "version": "Reference example only. Check installed version.",
+  "limit": "Technique only. Does not verify this project or its recovery behavior."
+ },
+ "time": {
+  "section": "Description",
+  "support": "Signal elapsed intervals",
+  "version": "Reference example only. Check installed version.",
+  "limit": "Technique only. Does not verify this project or its recovery behavior."
+ },
+ "weather": {
+  "section": "Atmosphere",
+  "support": "Check sky and lighting changes together",
+  "version": "UE 5.9",
+  "limit": "Technique only. Does not verify this project or its recovery behavior."
+ },
+ "story": {
+  "section": "Variable observers",
+  "support": "Connect narrative state to game responses",
+  "version": "Reference example only. Check installed version.",
+  "limit": "Technique only. Does not verify this project or its recovery behavior."
+ },
+ "cine": {
+  "section": "Sequencer Asset and Actor",
+  "support": "Trace the sequence to its playback actor",
+  "version": "UE 5.9",
+  "limit": "Technique only. Does not verify this project or its recovery behavior."
+ },
+ "economy": {
+  "section": "Virtual purchase",
+  "support": "Identify cost and result",
+  "version": "Reference example only. Check installed version.",
+  "limit": "Technique only. Does not verify this project or its recovery behavior."
+ },
+ "rewards": {
+  "section": "Overview",
+  "support": "Check grant timing and cooldown",
+  "version": "Reference example only. Check installed version.",
+  "limit": "Technique only. Does not verify this project or its recovery behavior."
+ },
+ "achieve": {
+  "section": "StoreStats",
+  "support": "Separate pending changes from stored results",
+  "version": "Reference example only. Check installed version.",
+  "limit": "Technique only. Does not verify this project or its recovery behavior."
+ },
+ "mobile": {
+  "section": "Activity lifecycle",
+  "support": "Consider interruption and return",
+  "version": "Reference example only. Check installed version.",
+  "limit": "Technique only. Does not verify this project or its recovery behavior."
+ },
+ "puzzle": {
+  "section": "Basic Gameplay",
+  "support": "Trace a board move through removal and refill",
+  "version": "Reference example only. Check installed version.",
+  "limit": "Technique only. Does not verify this project or its recovery behavior."
+ },
+ "device": {
+  "section": "Stretch Aspect",
+  "support": "Compare layout across aspect ratios",
+  "version": "Reference example only. Check installed version.",
+  "limit": "Technique only. Does not verify this project or its recovery behavior."
+ },
+ "patch": {
+  "section": "Required Setup",
+  "support": "Identify asset chunk assignments",
+  "version": "UE 5.9",
+  "limit": "Technique only. Does not verify this project or its recovery behavior."
+ },
+ "validate": {
+  "section": "Editor Usage",
+  "support": "Run content checks in editor",
+  "version": "Reference example only. Check installed version.",
+  "limit": "Technique only. Does not verify this project or its recovery behavior."
+ },
+ "perf": {
+  "section": "Timing Insights",
+  "support": "Locate slow work on a timeline",
+  "version": "UE 5.9",
+  "limit": "Technique only. Does not verify this project or its recovery behavior."
+ },
+ "debug": {
+  "section": "Build Configurations",
+  "support": "Compare build targets",
+  "version": "UE 5.9",
+  "limit": "Technique only. Does not verify this project or its recovery behavior."
+ },
+ "difficulty": {
+  "section": "Goal",
+  "support": "Offer meaningful difficulty alternatives",
+  "version": "Reference example only. Check installed version.",
+  "limit": "Technique only. Does not verify this project or its recovery behavior."
+ },
+ "version": {
+  "section": "Saving games",
+  "support": "Serialize selected object state",
+  "version": "Reference example only. Check installed version.",
+  "limit": "Technique only. Does not verify this project or its recovery behavior."
+ },
+ "attach": {
+  "section": "Modular Character Set-Up Methods",
+  "support": "Compare ways to follow a skeleton",
+  "version": "UE 5.9",
+  "limit": "Technique only. Does not verify this project or its recovery behavior."
+ },
+ "spring": {
+  "section": "Components and Collision",
+  "support": "Inspect camera attachment to a moving component",
+  "version": "Reference example only. Check installed version.",
+  "limit": "Technique only. Does not verify this project or its recovery behavior."
+ },
+ "anim": {
+  "section": "Transition Setup",
+  "support": "Define when animation state changes",
+  "version": "UE 5.9",
+  "limit": "Technique only. Does not verify this project or its recovery behavior."
+ },
+ "grid": {
+  "section": "Description",
+  "support": "Map indexed items to cells",
+  "version": "Reference example only. Check installed version.",
+  "limit": "Technique only. Does not verify this project or its recovery behavior."
+ },
+ "sound": {
+  "section": "Attenuation (Volume)",
+  "support": "Check falloff at a distance",
+  "version": "UE 5.9",
+  "limit": "Technique only. Does not verify this project or its recovery behavior."
+ },
+ "shutdown": {
+  "section": "Description",
+  "support": "Check platform limitations of quit callbacks",
+  "version": "Reference example only. Check installed version.",
+  "limit": "Technique only. Does not verify this project or its recovery behavior."
+ },
+ "transform": {
+  "section": "Transforms",
+  "support": "Check scale before editing geometry",
+  "version": "Reference example only. Check installed version.",
+  "limit": "Technique only. Does not verify this project or its recovery behavior."
+ },
+ "puzzle2": {
+  "section": "Basic Gameplay",
+  "support": "Check valid swaps and board resolution",
+  "version": "Reference example only. Check installed version.",
+  "limit": "Technique only. Does not verify this project or its recovery behavior."
+ },
+ "oldTravel": {
+  "section": "Streaming Levels",
+  "support": "Plan loading independently from a trigger",
+  "version": "UE 5.9",
+  "limit": "Technique only. Does not verify this project or its recovery behavior."
+ },
+ "oldSave": {
+  "section": "Creating a SaveGame Object",
+  "support": "Select state for a save slot",
+  "version": "UE 5.9",
+  "limit": "Technique only. Does not verify this project or its recovery behavior."
+ }
+}

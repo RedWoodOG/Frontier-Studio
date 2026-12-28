@@ -1,0 +1,102 @@
+#planning{scroll-margin-top:78px;overflow-wrap:anywhere}#planning h2{margin:10px 0 14px;font-size:24px;line-height:1.2}#planning h2[tabindex]{font-size:clamp(23px,2vw,32px);outline:none;letter-spacing:-.025em}#planning .goal18{font-size:17px;margin:0 0 12px}#planning .warn18{background:#39291e;color:#ffd399;padding:10px 14px;border-radius:6px;margin:8px 0}#planning .grid18{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:4%;margin-top:18px}#planning aside{background:#202327;padding:20px;align-self:start;border-radius:9px}#planning .pick18,#planning .jump18{display:block;width:100%;white-space:normal;text-align:left;background:transparent;padding:12px 15px;margin:7px 0;height:auto;border:1px solid #484b50}#planning .jump18{border:none;border-bottom:1px solid #414348;border-radius:0;padding:12px 0}#planning .pick18[aria-pressed=true]{background:#342e22;border-color:#ffd06a}#planning .pick18:hover,#planning .jump18:hover{border-color:#ffd06a}#planning .pick18 span,#planning .jump18 span{display:block;color:#c4c9d1;font-size:14px;margin-top:4px}#planning .jump18 span{color:#ffd06a}#planning .controls18{margin:15px 0;gap:8px;flex-wrap:wrap}#planning .route18{display:flex;gap:10px;color:#ffd06a;align-items:center;flex-wrap:wrap;margin:10px 0}#planning .route18 span{color:#ebedef}#planning .tech18{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}#planning pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:420px}#planning pre.brief18{font:inherit;line-height:1.55;max-height:none}#planning video,#planning select,#planning input,#planning textarea{max-width:100%;width:100%;min-width:0}#planning video{aspect-ratio:16/9}#planning section{margin-bottom:22px}#planning small{overflow-wrap:anywhere}#planning #mode18{width:auto}#planning .decision18 select{margin-bottom:10px}#planning aside h3{margin:12px 0}#status18{color:#ffda88}#planning .row{flex-wrap:wrap}#planning .row button{white-space:normal;height:auto} @media(max-width:820px){#planning .grid18,#planning .tech18{display:block}#planning aside{margin-top:18px}#planning .row{gap:7px}#planning .controls18 button{padding:9px;font-size:14px}}
+#planning .movie19{grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);gap:26px}
+#planning .players19{display:flex;gap:8px}
+#planning .players19>div{flex:1;min-width:0}
+#planning .players19 video{display:block;background:#101114;width:100%;max-height:55vh}
+#planning .players19 label{margin-top:0}
+#planning .time19{justify-content:space-between;margin:12px 0;font-variant-numeric:tabular-nums}
+#planning #clock19,#planning .scope19{color:#ffd16c}
+#planning #marks18,#planning #match19{margin:12px 0}
+#planning #lesson19{flex-basis:100%;padding:14px 0}
+#planning li{margin-bottom:9px}
+#planning a{color:#ffda88}
+#planning .grid18>div{min-width:0}
+.tracks19{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+#planning .decision18 h2{font-size:clamp(22px,1.85vw,30px)}
+@media(max-width:820px){
+ .tracks19{display:block}
+ #arch:has(#planning)>.row:first-child h1,#arch:has(#planning)>.row:first-child #archExit{display:none}
+ #arch:has(#planning)>.row:first-child{margin:0;float:right}
+ #arch:has(#planning) .inspectTabs{display:flex;gap:8px;overflow:auto;flex-wrap:nowrap;padding:0;clear:both;margin:0 0 6px}
+ #arch:has(#planning) .inspectTabs button{padding:8px 2px;font-size:13px;min-height:30px}
+ #planning .row.between h2{margin:4px 0;font-size:21px}
+ #planning .grid18{display:flex;flex-direction:column;margin-top:8px}
+ #planning .grid18>div:first-child:not(.movie19>div){display:flex;flex-direction:column}
+ #planning .controls18{order:2;margin:4px 0}
+ #planning .decision18{margin:4px 0}
+ #planning .decision18 h2{margin:4px 0 10px;line-height:1.14}
+ #planning .pick18{padding:10px 11px}
+ #planning .facts18{margin:0;font-size:14px}
+ #planning .facts18 p,#planning .goal18{font-size:14px;line-height:1.3;margin:4px 0}
+ #planning .route18{display:none}
+ #planning .facts18 details{padding:2px 0;margin:0}
+ #planning .warn18{margin:4px 0;padding:6px 9px;font-size:14px}
+ #planning .players19{flex-direction:column}
+ #planning .movie19{gap:0}
+ #planning .movie19 .controls18{margin-bottom:10px}
+ #planning .time19{font-size:14px;gap:6px}
+}
+@media(max-width:820px){
+ #arch:has(#planning)>.row:first-child{position:absolute;right:16px;margin-top:43px}
+ #arch:has(#planning)>.row:first-child button{font-size:12px;padding:6px;min-height:29px}
+ #arch:has(#planning) #planning>.row.between:first-child{justify-content:flex-start;gap:10px}
+ #arch:has(#planning) #planning>.row.between:first-child button{font-size:12px;min-height:29px;padding:6px}
+ #planning .grid18>div:has(.decision18){display:flex;flex-direction:column}
+ #planning .grid18>div>.decision18{order:0}
+ #planning .facts18{order:1}
+ #planning .grid18>div>.controls18{order:2}
+ #planning .grid18>div>.decision18 details{margin:0;padding:5px 0}
+ #planning .grid18:not(.movie19)>div>.facts18{order:-1}
+ #planning .grid18:not(.movie19)>div>.facts18>p{font-size:13px}
+ #planning .grid18:not(.movie19)>div>.facts18 details{margin:0}
+ #planning .grid18:not(.movie19)>div>.facts18 summary{font-size:12px}
+}
+#planning .progress19{display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-weight:400;line-height:1.45}
+#planning .progress19 input{flex:none;width:18px;height:18px;accent-color:#ffd06a;margin:2px 0}
+#planning #lesson19 ol{list-style:none;padding:0}
+@media(max-width:820px){#planning .controls18:has(#lesson19:not([hidden])){order:-2}}
+#menu20{display:none}
+#planning .decision18 h2:focus-visible{outline:2px solid #ffd16c;outline-offset:4px}
+#planning .now20{margin:20px 0;padding:12px 0}
+#planning [data-aspect][aria-pressed=true]{color:#ffd16c;outline:1px solid currentColor}
+#planning .tools20{align-items:center;gap:16px}
+#planning .tools20 details{margin:0;padding:0}
+#planning .tools20 details[open]{flex-basis:100%}
+#planning .grid18:not(.movie19) .facts18:has(.route18){margin-bottom:0}
+#planning.travel19 .decision18>.scope19{display:none}
+#planning #end20{width:8em}
+@media(max-width:820px){
+ body:has(#planning) #menu20{display:block}
+ body:has(#planning):has(#menu20[aria-expanded=false]) :is(header nav,header #find,header #projects,header #arcPreview,#arch>.inspectTabs,#arch>.row:first-child){display:none!important}
+ #arch:has(#planning)>.row:first-child{float:none}
+ #planning .tools20{gap:8px;font-size:14px}
+ #planning .tools20 button,#planning .tools20 summary{font-size:14px;padding:7px 2px}
+ #planning .grid18>div>.controls18,#planning .controls18:has(#lesson19:not([hidden])),#planning .grid18>div>.facts18{order:0}
+ #planning .row.between h2{overflow-wrap:anywhere}
+ body:has(#planning) header{position:static}
+ #planning{scroll-margin-top:12px}
+ #planning .players19{flex-direction:column}
+}
+#planning #pinnedTake20:empty{display:none}
+#planning .direction20 p{margin:0 0 14px;line-height:1.42}
+#planning .direction20 b{color:#ffd16c}
+#planning .now20>button{margin-bottom:10px}
+#planning .decision18 button:focus-visible{outline:2px solid #ffd16c;outline-offset:3px}
+
+#document21,.sheet21,.result21,.path21{overflow-wrap:anywhere}
+.sheet21,.result21{padding:16px 20px;background:#17191d;border-left:3px solid #e9be64;margin:14px 0}
+.sheet21 details{padding:8px 0;border:0;border-top:1px solid #44474d}
+.sticky21{position:sticky;bottom:0;background:#24262a;padding:12px 0;z-index:2}
+dialog:has(#document21){width:min(800px,95vw);padding-bottom:0}
+#manual18{line-height:1.55}
+.path21{display:grid;gap:6px;grid-template-columns:1fr auto;align-items:center;padding:14px 0;border-bottom:1px solid #505259}
+.path21 code{grid-row:2;min-width:0}
+#planning .result21 p{white-space:pre-wrap}
+@media(max-width:620px){.path21{grid-template-columns:1fr}.sticky21{flex-wrap:wrap}}
+#planning .states21{padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:16px;list-style:none;counter-reset:state}
+#planning .states21 li{border-top:2px solid #d6b360;padding:10px 0;counter-increment:state;color:#ced2d7}
+#planning .states21 b{display:block;color:#fff;margin:0 0 6px}
+#planning .states21 b:before{content:'0' counter(state) '  ';color:#f7c55e}
+#manual18{scroll-margin-top:85px}
+.annotation21{display:flex;align-items:baseline;gap:12px;overflow-wrap:anywhere;flex-wrap:wrap;padding:8px 0;border-top:1px solid #44474d}
+#planning .annotation21 p{flex:1 1 160px}

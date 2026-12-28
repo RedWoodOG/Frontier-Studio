@@ -1,0 +1,9 @@
+{
+"name":"Signal House","engine":"web","template":"blank","platforms":["Windows offline browser"],
+"mode":"session","experience":"Understand a broken signal by watching it travel through a dark island relay station.",
+"endpoint":"Restore the line and take the lit exit.","progression":"Station cleared. Restart to improve the turn count.",
+"conditions":["Leave through the gate","Power the gate by aligning three relays","Identify a broken connection and rotate a relay"],
+"boundary":"One screen, one hand-built circuit and no account or save requirement.",
+"milestone":"An unaided player can identify a relay, restore power, exit and restart.",
+"acceptance":["Start with the gate closed","Rotate the relays and watch connected segments respond","Exit, finish and restart","Exclude test layout from Ship"],
+"open":["Final art, difficulty and accessibility acceptance"]}

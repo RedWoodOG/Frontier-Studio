@@ -1,0 +1,27 @@
+{
+  "reason": "File the route study and correct its link",
+  "directories": [
+    "Research/Routes"
+  ],
+  "moves": [
+    {
+      "from": "route.md",
+      "to": "Research/Routes/landmarks.md",
+      "finding": "packaging",
+      "why": "Separate research from shipping inputs",
+      "checks": [
+        "Open README link and rebuild Ship"
+      ]
+    }
+  ],
+  "edits": [
+    {
+      "path": "README.md",
+      "old": "route.md",
+      "new": "Research/Routes/landmarks.md"
+    }
+  ],
+  "locations": {
+    "Research/Routes/landmarks.md": "reference only, never an imported scene"
+  }
+}
