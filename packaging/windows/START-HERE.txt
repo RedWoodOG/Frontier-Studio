@@ -1,0 +1,38 @@
+Frontier Studio 0.4.2 for Windows x64
+
+Extract the entire ZIP into a short, writable folder outside your game.
+Close any older Studio instance first. Double-click Start Frontier Studio.cmd.
+Keep the console open while you work. Press Ctrl+C there to stop the service.
+Studio uses a local browser window on 127.0.0.1 port 18779.
+
+Python, Pillow and the native project analyzer are included. Skip the Python
+installation and virtual environment steps in README.md. In the extracted
+folder, use PowerShell to inventory an existing test copy, for example
+
+$studio = ".\runtime\python.exe"
+& $studio workbench.py inspect-existing harbor-qa "C:\Games\Harbor QA"
+& $studio workbench.py read harbor-qa map
+& $studio workbench.py read harbor-qa assets --query gate
+& $studio workbench.py read harbor-qa code --query player
+& $studio workbench.py read harbor-qa checks --query collision
+
+Use your own project ID and folder. Repeat inspect-existing after changes.
+The local workbench.sqlite3 ledger is created beside start_studio.py.
+Back it up with Studio and connected assistants stopped. Extract updates into
+a separate folder. Keep your existing ledger and backups. A new copy starts
+empty and does not automatically import previous records.
+
+For a trusted local stdio MCP client use the full path to runtime\python.exe.
+Supply these arguments separately, replacing the example directory throughout
+
+-X
+utf8
+C:\Tools\Frontier-Studio-0.4.2\workbench.py
+--db
+C:\Tools\Frontier-Studio-0.4.2\workbench.sqlite3
+serve
+
+Reconnect the client and ask for project_read with view map. Only give the
+assistant access to approved folders. Static checks are leads to investigate.
+Protect real saves and use disposable profiles for gameplay tests.
+

@@ -1,0 +1,31 @@
+name: Windows portable
+on:
+  push:
+    branches: [release/windows-0.4.2]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: windows-2025
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+          architecture: x64
+      - name: Compile analyzer and build clean archive
+        run: |
+          cargo build --release --locked --manifest-path architecture-core/Cargo.toml
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python packaging/windows/portable.py
+      - name: Test extracted Windows package
+        run: python packaging/windows/check.py
+      - uses: actions/upload-artifact@v6
+        with:
+          name: frontier-studio-windows-x64
+          path: frontier-studio-*-windows-x64.zip
+          if-no-files-found: error
