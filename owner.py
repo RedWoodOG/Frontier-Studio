@@ -12,7 +12,17 @@ import tasks, maintenance as m, repair, survey
 from survey import safe, digest
 
 BASE = P(__file__).resolve().parent
-DB = BASE / "workbench.sqlite3"
+def state_dir():
+    import os
+    if sys.platform != "linux":
+        return BASE
+    data = P(os.environ.get("XDG_DATA_HOME", ""))
+    if not data.is_absolute():
+        data = P.home() / ".local/share"
+    return data / "frontier-studio"
+
+
+DB = state_dir() / "workbench.sqlite3"
 FILES = {}
 LOCK = threading.Lock()
 PORT = 18779
@@ -48,8 +58,8 @@ print(f."""
         + "(parent=r))"
     )
     return subprocess.check_output(
-        [str(P(sys.executable).with_name("python.exe")), "-X", "utf8", "-c", code],
-        creationflags=subprocess.CREATE_NO_WINDOW,
+        [sys.executable if sys.platform != "win32" else str(P(sys.executable).with_name("python.exe")), "-X", "utf8", "-c", code],
+        creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0),
         encoding="utf8",
     ).strip()
 
@@ -73,7 +83,9 @@ def invoke(k, a):
         root=safe(ctx['scope'][1])
         target=safe(root/a['path'])
         if not target.is_relative_to(root) or not target.is_file():raise ValueError('Source changed. Inspect again.')
-        if sys.platform!='win32':raise ValueError('Reveal in Explorer requires Windows. Use the listed path.')
+        if sys.platform != 'win32':
+            subprocess.Popen(['xdg-open', str(target.parent)])
+            return True
         subprocess.Popen(['explorer.exe','/select,',str(target)])
         return True
     if op=="folderOccupied":
@@ -94,7 +106,7 @@ def invoke(k, a):
     if op=="connectionTest":
         calls=[("initialize",{"protocolVersion":"2025-06-18","clientInfo":{"name":"Frontier desktop","version":"0.11"},"capabilities":{}}),("notifications/initialized",{}),("tools/list",{}),("tools/call",{"name":"frontier_workspace","arguments":{"action":"status"}})]
         req=[dict(jsonrpc="2.0",method=name,params=args,**({} if i==1 else {"id":i})) for i,(name,args) in enumerate(calls)]
-        result=subprocess.run([str(P(sys.executable).with_name("python.exe")),"-B",str(BASE/"workbench.py"),"--db",str(DB),"serve"],input="".join(json.dumps(r)+chr(10) for r in req),capture_output=True,text=True,timeout=10,creationflags=subprocess.CREATE_NO_WINDOW,check=True)
+        result=subprocess.run([sys.executable if sys.platform != "win32" else str(P(sys.executable).with_name("python.exe")),"-B",str(BASE/"workbench.py"),"--db",str(DB),"serve"],input="".join(json.dumps(r)+chr(10) for r in req),capture_output=True,text=True,timeout=10,creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0),check=True)
         init,tools,status=[json.loads(s)["result"] for s in result.stdout.splitlines()]
         reply=json.loads(status["content"][0]["text"])
         if reply["args"][-1]!=str(DB.resolve()) or not any(x["name"]=="frontier_workspace" for x in tools["tools"]):raise ValueError("Database or tool mismatch.")
@@ -113,6 +125,8 @@ def invoke(k, a):
         import shutil
         exe=shutil.which(args[0])
         if not exe: raise ValueError("Client CLI unavailable")
+        if sys.platform != 'win32':
+            raise ValueError('Sign in from a terminal using ' + client + ' and retry.')
         subprocess.Popen([exe,*args[1:]],cwd=BASE,creationflags=subprocess.CREATE_NEW_CONSOLE)
         return True
     if op=="productionScenes":
@@ -623,8 +637,9 @@ def serve():
     global TOKEN
     from urllib.request import urlopen, Request
 
-    session = P.home() / "AppData/Local/GameWorkbench/window19"
-    session.parent.mkdir(exist_ok=True,parents=True)
+    session = (state_dir() / "window.key" if sys.platform == "linux"
+               else P.home() / "AppData/Local/GameWorkbench/window19")
+    session.parent.mkdir(mode=0o700,exist_ok=True,parents=True)
     try:
         server = StudioServer(("127.0.0.1", PORT), Handler)
     except OSError:
@@ -647,7 +662,14 @@ def serve():
                     if attempt==3:raise
                     time.sleep(.15)
         return
-    session.write_text(TOKEN)
+    if sys.platform == "linux":
+        import os
+        fd = os.open(session, os.O_WRONLY | os.O_CREAT | os.O_TRUNC | os.O_NOFOLLOW, 0o600)
+        with os.fdopen(fd, "w") as stream:
+            os.fchmod(fd, 0o600)
+            stream.write(TOKEN)
+    else:
+        session.write_text(TOKEN)
     if "--quiet" not in sys.argv:
         activate(window_route())
     server.serve_forever()

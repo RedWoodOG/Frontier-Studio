@@ -16,7 +16,7 @@ class Tasks(unittest.TestCase):
         p = play.cli(self.db, "start-game", "sample", **args)
         play.cli(self.db, "start-game", "sample", **args, apply=p["review"])
         self.t = tasks.execute(
-            self.db, "task", "sample", intent="Don’t hide the marker."
+            self.db, "task", "sample", intent="Donâ€™t hide the marker."
         )["task"]
         self.plan = dict(
             behavior="Show the beacon",
@@ -181,6 +181,14 @@ class Tasks(unittest.TestCase):
             dict(Name=n, ProcessId=i, ExecutablePath=None)
             for i, n in enumerate(names + ["Other.exe"])
         ]
+        if sys.platform.startswith("linux"):
+            linux = [name.removesuffix(".exe") for name in names]
+            procs = [Path("/proc") / str(i) for i in range(len(linux)+1)]
+            with patch("interface03.Path.glob", return_value=procs), patch(
+                "interface03.os.readlink", side_effect=["/usr/bin/"+name for name in linux+["other"]]
+            ):
+                self.assertEqual({x["Name"] for x in interface03.inspect(None)["instances"]}, set(linux))
+            return
         with patch("interface03.subprocess.run") as run:
             run.return_value.returncode = 0
             run.return_value.stdout = json.dumps(rows).encode()

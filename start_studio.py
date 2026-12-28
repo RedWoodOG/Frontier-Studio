@@ -1,11 +1,11 @@
-"""Start the public Windows build with a local, initialized ledger."""
+"""Start the desktop application with a local, initialized ledger."""
 import argparse
 from contextlib import closing
-from pathlib import Path
 import sqlite3
 
 def initialize():
-    path = Path(__file__).resolve().with_name("workbench.sqlite3")
+    from owner import DB as path
+    path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
     with closing(sqlite3.connect(path)) as db:
         db.executescript("""
         CREATE TABLE IF NOT EXISTS projects(id TEXT PRIMARY KEY, data TEXT NOT NULL);
@@ -20,6 +20,7 @@ def initialize():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--init-only", action="store_true")
+    parser.add_argument("--quiet", action="store_true", help="Start without opening the browser")
     args = parser.parse_args()
     initialize()
     if not args.init_only:

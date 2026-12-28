@@ -1,0 +1,11 @@
+Package: frontier-studio
+Version: 0.4.1-1
+Section: devel
+Priority: optional
+Architecture: amd64
+Maintainer: RedWoodOG <7200279+RedWoodOG@users.noreply.github.com>
+Depends: python3 (>= 3.11), python3-pil, python3-tk, xdg-utils, libc6 (>= 2.41), libgcc-s1
+Homepage: https://github.com/RedWoodOG/Frontier-Studio
+Description: Local game production workbench
+ Manage project knowledge, review changes and track evidence in a
+ local browser interface. Includes the CLI, MCP server and Rust analyzer.

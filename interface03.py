@@ -167,7 +167,21 @@ def policy(file):
 
 
 def inspect(file):
+    import sys
     cfg = policy(file)
+    if sys.platform.startswith("linux"):
+        instances = []
+        for proc in Path("/proc").glob("[0-9]*"):
+            try:
+                path = os.readlink(proc / "exe")
+            except OSError:
+                continue
+            for rule in cfg:
+                if path == rule or Path(path).name == rule.removesuffix(".exe"):
+                    instances.append(dict(Name=Path(path).name, ProcessId=int(proc.name),
+                                          ExecutablePath=path, rule=rule))
+        return dict(instances=instances, limits=cfg,
+                    warning="Snapshot of visible Linux processes. Detached jobs can outlive the lock.")
     if os.name != "nt":
         return {
             "warning": "Windows process inspection unavailable",
@@ -219,7 +233,7 @@ def launch(lock, cmd, file, cwd=None):
             print(json.dumps(info), file=sys.stderr, flush=True)
             for rule, limit in info["limits"].items():
                 if (
-                    os.path.normcase(rule)
+                    os.path.normcase(rule.removesuffix(".exe") if os.name == "posix" else rule)
                     in [os.path.normcase(exe.name), os.path.normcase(str(exe))]
                     and sum(x["rule"] == rule for x in info["instances"]) >= limit
                 ):
