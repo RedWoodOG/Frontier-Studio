@@ -1,6 +1,7 @@
 """Local production ledger and stdio MCP server."""
 
 import argparse, frontier
+import project_index
 from contextlib import closing
 import json
 from pathlib import Path
@@ -53,6 +54,7 @@ def run(db_path, action, project, **args):
                 "project": project,
                 "case": json.loads(row[0]),
                 "ledger": [dict(e) for e in entries],
+                "project_guide": project_index.GUIDE,
             }
         kind, body, ref = args["kind"], args["body"], args.get("ref")
         if kind not in KINDS or not isinstance(body, str) or not body.strip():

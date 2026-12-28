@@ -1,6 +1,7 @@
 """Local, bounded inventory. File rows are relative to the named root."""
 
 import hashlib, re, stat, subprocess
+import project_index
 from pathlib import Path
 
 SKIP = set(
@@ -72,6 +73,8 @@ def classify(name):
         return "reference"
     if "concept" in n:
         return "concept"
+    if p.suffix in project_index.CODE:
+        return "source"
     if parts & {"tools", "scripts"} or p.suffix in (".bat", ".ps1", ".sh"):
         return "utility"
     if p.suffix in (
@@ -105,6 +108,9 @@ def classify(name):
         return "runtime"
     if p.suffix in TEXT | {".ts", ".gd", ".rs", ".c", ".lua"}:
         return "source"
+    group = project_index.asset_type(n)
+    if group:
+        return "scene" if group=="scene" else "editable" if group=="art source" else "runtime"
     return "unknown"
 
 

@@ -20,6 +20,15 @@ with tempfile.TemporaryDirectory() as tmp:
     assert (state / "workbench.sqlite3").is_file()
     assert not (app / "workbench.sqlite3").exists()
     assert not os.access(app, os.W_OK)
+    game = Path(tmp) / "demo"
+    game.mkdir()
+    (game/"project.godot").write_text("")
+    (game/"gate.gd").write_text('func collide():\n    load("res://missing.png")')
+    def cli(*args):
+        return json.loads(sp.check_output(["frontier-studio", "--cli", *args]))
+    cli("inspect-existing","demo",str(game))
+    assert cli("read","demo","checks")["items"][0]["expected"]=="missing.png"
+    assert cli("read","demo","code","--query","collide")["items"][0]["line"]==1
     docs = [{"language":"javascript","path":"demo.js","text":"function hello() { return 3; }"}]
     result = json.loads(sp.check_output([app / "architecture-core/target/release/studio-architecture"],
                                         input=json.dumps(docs).encode()))

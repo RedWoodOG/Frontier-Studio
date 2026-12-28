@@ -8,7 +8,7 @@ Suppose a player gets stuck at a gate after loading a save. Studio can identify 
 
 Studio stores its records in a local SQLite database. Your assistant may send project content to its provider. Connect only trusted clients and exclude private files. You can use the interface and command line without an AI subscription.
 
-[Install Studio](#install-studio) · [Test an existing game](#test-an-existing-game) · [Copy the testing prompt](#copy-the-testing-prompt) · [Workflow guide](WORKFLOWS.md)
+[Install Studio](#install-studio) Â· [Test an existing game](#test-an-existing-game) Â· [Copy the testing prompt](#copy-the-testing-prompt) Â· [Workflow guide](WORKFLOWS.md)
 
 ## Install Studio
 
@@ -26,19 +26,19 @@ Leave Studio running and open a second PowerShell window in the same folder for 
 
 ### Linux
 
-Download the matching package from the [Linux preview release](https://github.com/RedWoodOG/Frontier-Studio/releases/tag/v0.4.1). Run **one** installation command in the download folder.
+Download the matching package from the [Linux preview release](https://github.com/RedWoodOG/Frontier-Studio/releases/tag/v0.4.2). Run **one** installation command in the download folder.
 
 ```sh
 # Debian 13, amd64
-sudo apt install ./frontier-studio_0.4.1-1_amd64.deb
+sudo apt install ./frontier-studio_0.4.2-1_amd64.deb
 ```
 
 ```sh
 # Arch Linux, x86_64
-sudo pacman -U ./frontier-studio-0.4.1-1-x86_64.pkg.tar.zst
+sudo pacman -U ./frontier-studio-0.4.2-1-x86_64.pkg.tar.zst
 ```
 
-Launch `frontier-studio` as your regular user. The ledger normally lives in `~/.local/share/frontier-studio`. See the [Linux guide](https://github.com/RedWoodOG/Frontier-Studio/blob/v0.4.1/packaging/linux/README.md) for checks, storage options and preview limitations.
+Launch `frontier-studio` as your regular user. The ledger normally lives in `~/.local/share/frontier-studio`. See the [Linux guide](https://github.com/RedWoodOG/Frontier-Studio/blob/v0.4.2/packaging/linux/README.md) for checks, storage options and preview limitations.
 
 ## Test an existing game
 
@@ -76,6 +76,40 @@ In your client's MCP settings, add a **stdio** server named `frontier-studio`. O
 
 Restart or reconnect the client. Ask it to call `project_read` with project `harbor-qa` and view `status`. Confirm the project before launching anything. If the tool is missing, check the server command. If the project is missing, check that Studio and the client use the same ledger and OS account.
 
+### Find code, assets and checks
+
+Ask your assistant to use these views of `project_read` after registration. The first request builds an index in the local ledger. Subsequent searches reuse it. **Repeat `inspect_existing` after changing files** to invalidate the snapshot. Keep the same project ID and boundaries. No files are moved.
+
+| View | Example query | What to look for |
+| --- | --- | --- |
+| `map` | Leave blank | Project roots, engine markers, folder counts, gameplay systems and test leads |
+| `assets` | `hero` | Art sources, imported content, scenes, animation, audio and other recognized files |
+| `code` | `gate.png` or `MovePlayer` | Source files, likely declarations, quoted references and line numbers |
+| `checks` | Leave blank first, then try `collision` | Possible missing inputs, case errors, unresolved includes and tests to try |
+
+Each result's root number indexes the returned roots starting at zero. Search matches all supplied words as literal substrings (up to 12 terms). Use `next_offset` to fetch more rows, up to 100 per page. In checks, a query filters file rows and selects test suggestions separately.
+
+```text
+Use Frontier Studio to read the project map for harbor-qa. Find the
+gate's art, scene and movement code. Show me the exact file locations.
+Review checks first without a filter, then for collision. Separate test
+fixtures, generated dependencies and real gameplay risks. Tell me how
+you would test the gate from both sides before changing anything.
+```
+
+CLI examples after registration
+
+```powershell
+& $studio workbench.py read harbor-qa map
+& $studio workbench.py read harbor-qa assets --query gate
+& $studio workbench.py read harbor-qa code --query MovePlayer
+& $studio workbench.py read harbor-qa checks --query collision
+```
+
+On Linux replace `& $studio workbench.py` with `frontier-studio --cli`. Reconnect existing MCP clients after upgrading. Assistants must actually call the tools to receive these results.
+
+The index is a static aid. It stores paths, names and reference strings locally. Register trusted folders only and use `--exclude` for private subfolders. It skips large text files (over 2 MiB) and bounds text analysis to about 192 MiB and 250,000 facts. Check coverage before drawing conclusions. It cannot see inside binary asset packages or reliably resolve dynamic loads. Confirm with the engine and a playable build. Missing name matches are questions for review, never proof of missing features.
+
 ### Copy the testing prompt
 
 Paste this into your connected assistant. Replace the project ID, test folder and player goal. For a first pass, choose one short route with an observable result.
@@ -91,6 +125,7 @@ and confirm the gate stays open and the player can still get through.
 1. Read the Studio project status, findings and prior evidence with
    project_read. Confirm the project root matches my test folder.
    Read the game's instructions. Stop if the project or folder is wrong.
+   Read map and checks. Use assets and code to trace the player goal.
 2. Identify the build, launch command, test runner and save location.
    Use only the disposable copy and an isolated, unsynced test profile.
    If isolation is uncertain, do static checks only and explain why.

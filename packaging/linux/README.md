@@ -1,14 +1,14 @@
 # Frontier Studio for Linux
 
-The 0.4.1 Linux preview packages the public Studio 21 baseline for x86-64. Download the package for your distribution from [Releases](https://github.com/RedWoodOG/Frontier-Studio/releases) and open a terminal in the download folder.
+The 0.4.2 Linux preview packages the public Studio 21 baseline for x86-64. Download the package for your distribution from [Releases](https://github.com/RedWoodOG/Frontier-Studio/releases) and open a terminal in the download folder.
 
 **Debian 13 (trixie), amd64**
 
-    sudo apt install ./frontier-studio_0.4.1-1_amd64.deb
+    sudo apt install ./frontier-studio_0.4.2-1_amd64.deb
 
 **Arch Linux, x86_64** on an up-to-date system
 
-    sudo pacman -U ./frontier-studio-0.4.1-1-x86_64.pkg.tar.zst
+    sudo pacman -U ./frontier-studio-0.4.2-1-x86_64.pkg.tar.zst
 
 Run `frontier-studio` as your normal desktop user or choose Frontier Studio in the applications menu. The local service opens your default browser. Closing the tab leaves the server running. To stop it, use Ctrl+C if started from a terminal, or stop the process using the desktop system monitor. The service uses 127.0.0.1 port 18779. Only one account can occupy that port at a time.
 

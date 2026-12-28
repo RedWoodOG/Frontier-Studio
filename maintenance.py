@@ -5,10 +5,11 @@ from contextlib import closing
 from pathlib import Path
 from survey import scan, safe, digest, walk, TEXT
 from starter import layout
+import project_index
 
 START = "<!-- game-workbench:begin -->"
 END = "<!-- game-workbench:end -->"
-VIEWS = ["inventory", "findings", "instructions", "status", "evidence"]
+VIEWS = ["inventory", "findings", "instructions", "status", "evidence", *project_index.VIEWS]
 
 
 def token(obj):
@@ -22,6 +23,9 @@ def table(db):
 
 
 def save(db, key, name, obj):
+    if name == "inventory":
+        if db.execute("DELETE FROM wb03 WHERE project=? AND name=?", (key,project_index.VERSION)).rowcount:
+            db.execute("DELETE FROM game_search WHERE project=?", (key,))
     if name == "inventory" and "guidance" in obj:
         row = db.execute("SELECT data FROM projects WHERE id=?", (key,)).fetchone()
         roles = json.loads(row[0]).get("owner_map", {}) if row else {}
@@ -62,6 +66,7 @@ def guide(key, data, dbpath):
         "Read play_context for current intent, references, approval and prior candidates. Use propose_change, wait for an owner decision, then begin_pass before edits. Return the runnable file and captures with return_candidate. Preserve earlier passes.",
         "Read the root and relevant nested instructions. Search existing work before replacing it. Back up files before maintenance. Never use personal saves for trials.",
         "Check current milestone, acceptance, open proposals and owner decisions before work. Audit cases are historical. Follow newer owner direction.",
+        project_index.GUIDE,
         "Check production_help before proposing a custom solution. Consult project_read status and play_context for milestone and decision history.",
         f"Use open_task with project {key} to list work, add intent to start or task to resume. Read the latest feedback and open checks before editing. Keep breakdowns, discoveries and passes on that task.",
         f'From the repository root run python "{Path(__file__).with_name("workbench.py")}" --db "{dbpath}" check-setup {key} for a static check. Engine commands below need separate verification.',
@@ -396,6 +401,14 @@ def dispatch(dbpath, action, project, **a):
             raise ValueError("Review the current tree first")
     with closing(sqlite3.connect(dbpath)) as db, db:
         db.execute("PRAGMA foreign_keys=ON")
+        if action == "read" and a["view"] in project_index.VIEWS:
+            # Cached lookups need no writer lock or project tree access.
+            if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='wb03'").fetchone():
+                db.execute("BEGIN")
+                if db.execute("SELECT 1 FROM wb03 WHERE project=? AND name=?", (key,project_index.VERSION)).fetchone():
+                    return project_index.read(db,key,a["view"],a.get("query") or "",a.get("offset",0),
+                                              a.get("limit",100),lambda: get(db,key,"inventory"))
+                db.rollback()
         db.execute("BEGIN IMMEDIATE")
         table(db)
         db.execute(
@@ -492,6 +505,7 @@ def dispatch(dbpath, action, project, **a):
                 db.execute("INSERT INTO projects VALUES(?,?)", (key, json.dumps(case)))
             save(db, key, "inventory", d)
             return dict(
+                project_guide=project_index.GUIDE,
                 files=len(d["files"]),
                 skipped=len(d["skipped"]),
                 **{
@@ -508,6 +522,9 @@ def dispatch(dbpath, action, project, **a):
             )
         if not row:
             raise ValueError("Unknown project")
+        if action == "read" and a["view"] in project_index.VIEWS:
+            return project_index.read(db,key,a["view"],a.get("query") or "",a.get("offset",0),
+                                      a.get("limit",100),lambda: get(db,key,"inventory"))
         d = get(db, key, "inventory")
         root = safe(d["root"])
         ids = {x["id"] for x in d["findings"]}
@@ -564,6 +581,7 @@ def dispatch(dbpath, action, project, **a):
             return dict(
                 project=key,
                 case=json.loads(row[0]),
+                project_guide=project_index.GUIDE,
                 pending=[
                     x
                     for x in entries

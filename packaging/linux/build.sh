@@ -22,7 +22,7 @@ if [[ $1 == debian ]]; then
     runuser -u builder -- env PATH="$PATH" cargo build --locked --release --manifest-path architecture-core/Cargo.toml
     runuser -u builder -- bash packaging/linux/stage.sh "$PWD/pkg"
     install -Dm644 packaging/linux/control pkg/DEBIAN/control
-    dpkg-deb --root-owner-group --build pkg /output/frontier-studio_0.4.1-1_amd64.deb
+    dpkg-deb --root-owner-group --build pkg /output/frontier-studio_0.4.2-1_amd64.deb
     dpkg -i /output/*.deb
 else
     cp source/packaging/linux/PKGBUILD .

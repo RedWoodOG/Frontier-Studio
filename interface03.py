@@ -21,7 +21,7 @@ def tools():
     descriptions = [
         "Preview a new or empty project folder under an existing parent. Apply creates a missing folder. Supply absolute root and config JSON file paths, intent and optional references JSON file path. Only after tree review, repeat with the returned review digest as apply. This does not approve gameplay.",
         "Inventory an existing game using absolute root and optional extra and exclude path lists. Stores the survey in the database.",
-        "Read inventory, findings, status (milestone and approvals), instructions or evidence. Search by query and paginate inventory.",
+        "Read map (structure and coverage), assets (locations), code (definitions and references), checks (possible broken links and gameplay test prompts), inventory, findings, status, instructions or evidence. Query by file, symbol or test topic such as collision. Use offset and limit. Refresh via inspect_existing.",
         "Record a local artifact and how to check it. Use visual=true for a visual claim.",
         "Append next action referencing an inspection finding and evidence ID.",
     ]
