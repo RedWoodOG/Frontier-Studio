@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Frontier Studio
+Comment=Manage game projects, production decisions and test evidence
+Exec=frontier-studio
+Icon=frontier-studio
+Terminal=false
+Categories=Development;ProjectManagement;
+StartupNotify=false

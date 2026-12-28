@@ -1,0 +1,16 @@
+#!/bin/sh
+set -eu
+umask 077
+app=/usr/lib/frontier-studio
+case "${XDG_DATA_HOME:-}" in
+  /*) data=$XDG_DATA_HOME/frontier-studio ;;
+  *) data=$HOME/.local/share/frontier-studio ;;
+esac
+case "${1:-}" in
+  --cli)
+    shift
+    /usr/bin/python3 -EsB "$app/start_studio.py" --init-only
+    exec /usr/bin/python3 -EsB "$app/workbench.py" --db "$data/workbench.sqlite3" "$@"
+    ;;
+  *) exec /usr/bin/python3 -EsB "$app/start_studio.py" "$@" ;;
+esac

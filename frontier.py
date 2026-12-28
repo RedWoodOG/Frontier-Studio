@@ -89,7 +89,7 @@ def run(file,action='status',project='',options=None,desktop=False):
                 if action not in ('production_context','production_preview') or a.get('preview') is not True:raise ValueError('Confirm the project and root first.')
             return production_guide.run(db,project,games[project],action,a,desktop)
         if action=='status':
-            exe=Path(sys.executable).with_name('python.exe')
+            exe=(Path(sys.executable).with_name('python.exe') if sys.platform=='win32' else Path(sys.executable))
             return dict(complete=bool(link and p.get('when')),bindings={k:v for k,v in bindings.items() if p.get("games",{}).get(k)==v.get("root")},selected=p.get('games',{}),registered={k:dict(root=g['root'],name=g['name'],adapter=g['adapter']) for k,g in games.items()},connection=link,levels=levels,clients=client_info(),level=p.get('style','Guided'),setup=dict(games='exact {id: root} map or {}',client=list(CLIENTS),route=ROUTES,style=LEVELS,confirmed=True,optional=['name','preferences','share']),command=str(exe if exe.exists() else sys.executable),args=[str(BASE/'workbench.py'),'--db',str(Path(file).resolve())],next='Confirm selections before configure. Ask before adding or removing projects. Use board with a selected project, then open_task.')
         if action=='configure':
             if a.get('confirmed') is not True or a.get('client') not in CLIENTS or a.get('route') not in ROUTES or a.get('style') not in LEVELS:raise ValueError('Confirm client, route and presentation first.')
@@ -217,9 +217,10 @@ def register(client,file,confirm=None):
     config=(tomllib.loads if client=='Codex' else json.loads)(original.decode('utf-8-sig')) if original else {}
     servers=config.get('mcp_servers' if client=='Codex' else 'mcpServers',{})
     if 'frontier' in servers:raise ValueError('Frontier already exists in this client. Inspect it in client settings.')
-    python=Path(sys.executable).with_name('python.exe')
+    python=(Path(sys.executable).with_name('python.exe') if sys.platform=='win32' else Path(sys.executable))
     args=[exe,'mcp','add']+([] if client=='Codex' else ['--scope','user','--transport','stdio'])+['frontier','--',str(python),str(BASE/'workbench.py'),'--db',str(file),'serve']
-    cmd=subprocess.list2cmdline(args)
+    import shlex
+    cmd=subprocess.list2cmdline(args) if sys.platform=='win32' else shlex.join(args)
     digest=hashlib.sha256(original+cmd.encode()).hexdigest()
     if not confirm:return dict(preview=cmd,config=str(cfg),digest=digest)
     if digest!=confirm:raise ValueError('Client settings changed. Preview again.')
@@ -227,7 +228,7 @@ def register(client,file,confirm=None):
         backup=cfg.with_name(cfg.name+'.frontier-'+str(time.time_ns())+'.bak')
         with backup.open('xb') as f:f.write(original)
     try:
-        result=subprocess.run(args,cwd=BASE,capture_output=True,timeout=20,creationflags=subprocess.CREATE_NO_WINDOW)
+        result=subprocess.run(args,cwd=BASE,capture_output=True,timeout=20,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
     except subprocess.TimeoutExpired:raise ValueError('Registration timed out. Check your client settings.')
     if result.returncode or not client_info()[client]['registration'].startswith('Registered'):
         raise ValueError('Registration could not be verified. Check your client configuration and adjacent backup.')

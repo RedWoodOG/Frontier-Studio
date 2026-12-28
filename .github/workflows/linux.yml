@@ -1,0 +1,34 @@
+name: Linux packages
+on:
+  push:
+    branches: [release/linux-0.4.1]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: debian
+            image: debian:trixie
+          - name: arch
+            image: archlinux:base-devel
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build, install, test and remove
+        run: |
+          mkdir input output
+          git archive HEAD >input/studio.tar
+          docker run --rm -v "$PWD/input:/input:ro" -v "$PWD/output:/output" \
+            ${{ matrix.image }} bash -eo pipefail -c 'tar -xOf /input/studio.tar packaging/linux/build.sh | bash -s -- ${{ matrix.name }}'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frontier-studio-${{ matrix.name }}
+          path: output/*
+          if-no-files-found: error

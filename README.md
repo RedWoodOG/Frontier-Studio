@@ -2,7 +2,11 @@
 
 A local game production workbench for Windows. Keep the project brief, proposed changes, owner decisions, test evidence and handoffs together across development sessions. Use the desktop interface, command line or a compatible MCP client.
 
-## Quick start
+## Linux packages
+
+See the [Debian and Arch installation guide](packaging/linux/README.md) and [GitHub releases](https://github.com/RedWoodOG/Frontier-Studio/releases).
+
+## Windows quick start
 
 Use Python 3.13 in a writable checkout on Windows. From PowerShell in the repository root, run
 

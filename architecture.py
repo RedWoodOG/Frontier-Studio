@@ -5,7 +5,7 @@ import studio,survey,systems,maintenance as m
 
 OPS=['system_proposal','system_library','architecture','architecture_scan','architecture_record','architecture_review']
 BASE=Path(__file__).resolve().parent
-PARSER=BASE/'architecture-core/target/release/studio-architecture.exe'
+PARSER=BASE/'architecture-core/target/release'/('studio-architecture.exe' if os.name=='nt' else 'studio-architecture')
 SAVE='Persistence and recovery'
 METHODS={
 'Inventory':'File presence and size only.',

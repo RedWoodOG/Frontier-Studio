@@ -1,0 +1,21 @@
+pkgname=frontier-studio
+pkgver=0.4.1
+pkgrel=1
+pkgdesc="Local game production workbench with a browser UI and MCP server"
+arch=('x86_64')
+url="https://github.com/RedWoodOG/Frontier-Studio"
+depends=('python>=3.11' 'python-pillow' 'tk' 'xdg-utils' 'gcc-libs' 'glibc')
+makedepends=('rust')
+options=('!debug')
+source=("studio.tar")
+sha256sums=('SKIP')
+
+build() {
+    cd "$srcdir"
+    cargo build --release --locked --manifest-path architecture-core/Cargo.toml
+}
+
+package() {
+    cd "$srcdir"
+    bash packaging/linux/stage.sh "$pkgdir"
+}
