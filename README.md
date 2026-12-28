@@ -14,6 +14,14 @@ Studio stores its records in a local SQLite database. Your assistant may send pr
 
 ### Windows
 
+**[Download Frontier Studio 0.4.2 for Windows x64](https://github.com/RedWoodOG/Frontier-Studio/releases/download/v0.4.2/frontier-studio-0.4.2-windows-x64.zip)**
+
+Extract the entire ZIP into a writable folder outside your game. Close any older Studio instance and double-click **Start Frontier Studio.cmd**. Keep its console open while working. Python, Pillow and the native analyzer are included. See [START-HERE.txt](packaging/windows/START-HERE.txt) for the bundled Python path, MCP setup and backup instructions. A fresh extraction starts with an empty ledger.
+
+In the examples below, portable users should substitute `runtime` for `.venv\Scripts`. [Check the release notes and hashes](https://github.com/RedWoodOG/Frontier-Studio/releases/tag/v0.4.2).
+
+#### Optional Windows setup from source
+
 Download the [source ZIP](https://github.com/RedWoodOG/Frontier-Studio/archive/refs/heads/main.zip) and extract it to a writable folder outside your game. With Python 3.13 installed, open PowerShell in the folder containing `start_studio.py` and run
 
 ```powershell
